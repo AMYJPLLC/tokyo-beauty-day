@@ -704,6 +704,11 @@
         .chat-panel { right: 16px; }
       }
 
+    
+      .lang-switch { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; margin-left: auto; font-size: 13.5px; }
+      .lang-switch a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
+      .lang-switch a:hover { color: var(--accent); }
+      .lang-switch a[aria-current="true"] { color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JC8EQW9QNF"></script>
@@ -713,7 +718,12 @@
   gtag('js', new Date());
   gtag('config', 'G-JC8EQW9QNF');
 </script>
-</head>
+    <link rel="alternate" hreflang="ja" href="https://darvish385.github.io/tokyo-beauty-day/" />
+    <link rel="alternate" hreflang="en" href="https://darvish385.github.io/tokyo-beauty-day/en/" />
+    <link rel="alternate" hreflang="zh" href="https://darvish385.github.io/tokyo-beauty-day/zh/" />
+    <link rel="alternate" hreflang="ko" href="https://darvish385.github.io/tokyo-beauty-day/ko/" />
+    <link rel="alternate" hreflang="x-default" href="https://darvish385.github.io/tokyo-beauty-day/" />
+  </head>
   <body>
 
 
@@ -725,6 +735,7 @@
           <a href="#booking">How Booking Works</a>
           <a href="#faq">FAQ</a>
         </div>
+        <div class="lang-switch" aria-label="Language"><a href=".././" hreflang="ja">日本語</a><a href="../en/" hreflang="en" aria-current="true">English</a><a href="../zh/" hreflang="zh">中文</a><a href="../ko/" hreflang="ko">한국어</a></div>
       </div>
     </nav>
 
