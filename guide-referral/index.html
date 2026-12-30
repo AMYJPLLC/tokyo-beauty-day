@@ -51,7 +51,7 @@
     </select>
 
     <label for="customerId">お客様番号</label>
-    <input id="customerId" placeholder="THBD-0001" autocomplete="off" autocapitalize="characters">
+    <input id="customerId" placeholder="10001" autocomplete="off" autocapitalize="characters">
 
     <label for="customerEmail">メールアドレス</label>
     <input id="customerEmail" type="email" placeholder="customer@example.com" autocomplete="off">
@@ -122,8 +122,8 @@ $("form").addEventListener("submit", async e => {
   if (!menu) return show($("msg"), false, "紹介するメニューを選んでください。");
   if (!customerId && !customerEmail)
     return show($("msg"), false, "お客様番号かメールアドレスを入力してください。");
-  if (customerId && !/^THBD-\d{4}$/.test(customerId))
-    return show($("msg"), false, "お客様番号を THBD-0001 の形で入力してください。");
+  if (customerId && !/^\d{5,}$/.test(customerId))
+    return show($("msg"), false, "お客様番号を数字で入力してください。");
   if (!customerId && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))
     return show($("msg"), false, "メールアドレスを確認してください。");
 
