@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>請求書作成 | TBDガイド事務局</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--ink:#2b2622;--sub:#7a6f66;--line:#e7ddd2;--accent:#b4552d;--bg:#faf6f1;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:20px;margin:8px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.guide{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}.guide b{color:var(--ink);font-size:15px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}label:first-child{margin-top:0}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}.total{font-size:18px;font-weight:700}
+.submit{width:100%;padding:16px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;margin-top:18px}
+.submit:disabled{opacity:.5}.msg{display:none;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;margin-top:14px}
+.msg.ok{display:block;background:#eef6ee;border:1px solid #cfe3cf}.msg.err{display:block;background:#fdeeec;border:1px solid #f3cfc9}
+.hidden{display:none}.hint{font-size:12px;color:var(--sub);line-height:1.6}
+</style></head><body><main>
+<h1>請求書作成</h1>
+<div class="card guide"><span>ガイド番号</span><b id="guideNo"></b></div>
+<div class="card">
+<label for="month">対象年月</label>
+<input id="month" type="month">
+<div id="items" style="margin-top:10px"></div>
+<div class="row total"><span>合計</span><span id="total">¥0</span></div>
+<button class="submit" id="submitBtn" type="button">この内容で請求書を送る</button>
+<div class="msg" id="msg"></div>
+</div>
+<form id="registerForm" class="card hidden">
+<label for="fullName">はじめてのご利用です</label>
+<p class="hint">ガイド番号の発行のため、お名前（フルネーム）を送信してください。</p>
+<input id="fullName" placeholder="フルネーム">
+<button class="submit" type="submit">事務局へ送信する</button>
+<div class="msg" id="regMsg"></div>
+</form>
+</main>
+<script>
+const LIFF_ID="2013496068-jmkglFSE";
+const GAS_URL="https://script.google.com/macros/s/AKfycbx_p6zqzTbM26zrUGgbjJtGwTt4v9iQ5iNyK7GGJy1gc5Kdu6MOo1YU0HuWaMGsQ53N/exec";
+let idToken="",currentItems=[];
+const $=id=>document.getElementById(id);
+function show(el,ok,text){el.className="msg "+(ok?"ok":"err");el.textContent=text;}
+async function post(body){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json();}
+const now=new Date();now.setMonth(now.getMonth()-1);
+$("month").value=now.toISOString().slice(0,7);
+async function load(){const r=await post({action:"invoiceList",idToken,month:$("month").value});
+currentItems=r.items||[];
+$("items").innerHTML=currentItems.length?currentItems.map(i=>'<div class="row"><span>'+i.date+' '+i.label+'</span><span>¥'+Number(i.amount).toLocaleString()+'</span></div>').join(""):'<p class="hint">この月の案件はありません。</p>';
+$("total").textContent="¥"+currentItems.reduce((s,i)=>s+Number(i.amount),0).toLocaleString();}
+$("month").addEventListener("change",load);
+$("submitBtn").addEventListener("click",async()=>{const btn=$("submitBtn");if(btn.disabled)return;
+if(!currentItems.length)return show($("msg"),false,"請求できる案件がありません。");
+btn.disabled=true;btn.textContent="送信中…";
+try{const r=await post({action:"invoiceSubmit",idToken,month:$("month").value});
+show($("msg"),r.ok,r.ok?"請求書を送信しました。ありがとうございました。":(r.message||"送信できませんでした。"));
+if(r.ok)load();else{btn.disabled=false;btn.textContent="この内容で請求書を送る";}
+}catch(e){show($("msg"),false,"送信できませんでした。");btn.disabled=false;btn.textContent="この内容で請求書を送る";}});
+(async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}idToken=liff.getIDToken();
+const me=await post({action:"me",idToken});
+if(me.guideNo){$("guideNo").textContent=me.guideNo;load();}else{document.querySelectorAll(".card")[1].classList.add("hidden");$("registerForm").classList.remove("hidden");}
+}catch(e){show($("msg"),false,"認証できませんでした。LINEから開き直してください。");}})();
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();const r=await post({action:"register",idToken,fullName:$("fullName").value.trim()});show($("regMsg"),r.ok,r.ok?"送信しました。事務局がガイド番号を割り当てます。":(r.message||"送信できませんでした。"));});
+</script></body></html>
