@@ -54,7 +54,7 @@ if(!currentItems.length)return show($("msg"),false,"請求できる案件があ�
 btn.disabled=true;btn.textContent="送信中…";
 try{const r=await post({action:"invoiceSubmit",idToken,month:$("month").value});
 show($("msg"),r.ok,r.ok?"請求書を送信しました。ありがとうございました。":(r.message||"送信できませんでした。"));
-if(r.ok)load();else{btn.disabled=false;btn.textContent="この内容で請求書を送る";}
+if(r.ok){btn.textContent="送信済み";load();}else{btn.disabled=false;btn.textContent="この内容で請求書を送る";}
 }catch(e){show($("msg"),false,"送信できませんでした。");btn.disabled=false;btn.textContent="この内容で請求書を送る";}});
 (async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}idToken=liff.getIDToken();
 const me=await post({action:"me",idToken});
