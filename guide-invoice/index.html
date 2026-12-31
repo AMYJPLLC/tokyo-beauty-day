@@ -16,15 +16,44 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;fo
 .submit:disabled{opacity:.5}.msg{display:none;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;margin-top:14px}
 .msg.ok{display:block;background:#eef6ee;border:1px solid #cfe3cf}.msg.err{display:block;background:#fdeeec;border:1px solid #f3cfc9}
 .hidden{display:none}.hint{font-size:12px;color:var(--sub);line-height:1.6}
+h2{font-size:15px;margin:0 0 8px}.info{display:grid;grid-template-columns:104px 1fr;gap:8px 12px;font-size:14px;line-height:1.6}
+.info dt{color:var(--sub)}.info dd{margin:0;overflow-wrap:anywhere}.missing{color:#b3261e;font-weight:600}
+.confirm{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:14px;line-height:1.6;cursor:pointer}
+.confirm input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.notice{background:#fff7e8;border:1px solid #ecd9ae;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
 </style></head><body><main>
 <h1>請求書作成</h1>
 <div class="card guide"><span>ガイド番号</span><b id="guideNo"></b><script>try{document.getElementById("guideNo").textContent=localStorage.getItem("tbdGuideNo")||""}catch(e){}</script></div>
 <div class="card">
+<h2>請求書の内容</h2>
+<dl class="info">
+<dt>宛名</dt><dd>AMYJP LLC 御中</dd>
+<dt>宛先住所</dt><dd id="companyAddress" class="hint">登録決定後に表示されます</dd>
+<dt>請求書番号</dt><dd id="invoiceNo">—</dd>
+<dt>発行日</dt><dd id="issueDate">—</dd>
+<dt>支払期限</dt><dd id="paymentDue">—</dd>
+</dl>
+</div>
+<div class="card">
+<h2>発行者（ガイド）</h2>
+<dl class="info">
+<dt>氏名</dt><dd id="issuerName">登録情報を確認してください</dd>
+<dt>住所</dt><dd id="issuerAddress">登録情報を確認してください</dd>
+<dt>連絡先</dt><dd id="issuerContact">登録情報を確認してください</dd>
+<dt>振込先</dt><dd id="bankAccount">登録情報を確認してください</dd>
+</dl>
+</div>
+<div id="profileNotice" class="notice hidden">発行者情報が不足しています。登録情報を確認してください。不足がある場合は、請求書を送信できません。</div>
+<div class="card">
 <label for="month">対象年月</label>
 <input id="month" type="month">
 <div id="items" style="margin-top:10px"></div>
+<div class="row"><span>小計（税込）</span><span id="subtotal">¥0</span></div>
+<div class="row"><span>うち消費税（10%）</span><span id="tax">¥0</span></div>
 <div class="row total"><span>合計</span><span id="total">¥0</span></div>
-<button class="submit" id="submitBtn" type="button">この内容で請求書を送る</button>
+<p class="hint">インボイス未登録の場合は、事務手数料3%を控除した金額が振り込まれます。</p>
+<label class="confirm" for="confirmCheck"><input id="confirmCheck" type="checkbox"><span>発行者・宛先・明細・合計・振込先を確認しました。内容に間違いはありません。</span></label>
+<button class="submit" id="submitBtn" type="button" disabled>この内容で請求書を送る</button>
 <div class="msg" id="msg"></div>
 </div>
 <form id="registerForm" class="card hidden">
@@ -38,27 +67,66 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;fo
 <script>
 const LIFF_ID="2013496068-htJWJHr2";
 const GAS_URL="https://script.google.com/macros/s/AKfycbx_p6zqzTbM26zrUGgbjJtGwTt4v9iQ5iNyK7GGJy1gc5Kdu6MOo1YU0HuWaMGsQ53N/exec";
-let idToken="",currentItems=[];
+let idToken="",currentItems=[],profile={},guideNo="";
 const $=id=>document.getElementById(id);
 function show(el,ok,text){el.className="msg "+(ok?"ok":"err");el.textContent=text;}
 async function post(body){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json();}
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(o,keys)=>{for(const k of keys){if(o&&o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=="")return String(o[k]).trim();}return "";};
+function mergeProfile(src){if(!src||typeof src!=="object")return;
+ const p=src.profile||src.guide||src.issuer||src.invoiceProfile||src;
+ profile={...profile,...p};
+ if(src.companyAddress)profile.companyAddress=src.companyAddress;
+ if(src.invoiceNo)profile.invoiceNo=src.invoiceNo;
+ if(src.paymentDue)profile.paymentDue=src.paymentDue;
+ renderProfile();}
+function profileValues(){return{
+ name:pick(profile,["fullName","name","guideName","issuerName","氏名","名前"]),
+ address:pick(profile,["address","issuerAddress","住所"]),
+ contact:pick(profile,["contact","email","phone","tel","issuerContact","連絡先","メール","電話番号","携帯"]),
+ bank:pick(profile,["bankAccount","bank","account","paymentAccount","振込先","報酬の受け取り方法"]),
+ companyAddress:pick(profile,["companyAddress","recipientAddress","宛先住所"]),
+ invoiceNo:pick(profile,["invoiceNo","invoiceNumber","請求書番号"]),
+ paymentDue:pick(profile,["paymentDue","dueDate","支払期限"])};}
+function fmtDate(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";}
+function renderProfile(){const v=profileValues();const month=$("month").value||"";
+ const set=(id,val)=>{const el=$(id);el.textContent=val||"登録情報を確認してください";el.classList.toggle("missing",!val);};
+ set("issuerName",v.name);set("issuerAddress",v.address);set("issuerContact",v.contact);set("bankAccount",v.bank);
+ if(v.companyAddress){$("companyAddress").textContent=v.companyAddress;$("companyAddress").classList.remove("hint");}
+ $("invoiceNo").textContent=v.invoiceNo||("INV-"+month.replace("-","")+"-"+(guideNo||"—"));
+ $("issueDate").textContent=fmtDate(new Date());
+ if(v.paymentDue){$("paymentDue").textContent=v.paymentDue;}
+ else if(month){const [y,m]=month.split("-").map(Number);$("paymentDue").textContent=fmtDate(new Date(y,m,15));}
+ const missing=!v.name||!v.address||!v.contact||!v.bank;
+ $("profileNotice").classList.toggle("hidden",!missing);
+ return !missing;}
+function updateSubmitState(){const ok=$("confirmCheck").checked&&currentItems.length>0&&renderProfile();
+ if($("submitBtn").textContent!=="送信中…"&&$("submitBtn").textContent!=="送信済み")$("submitBtn").disabled=!ok;}
 const now=new Date();now.setMonth(now.getMonth()-1);
 $("month").value=now.toISOString().slice(0,7);
 async function load(){const r=await post({action:"invoiceList",idToken,month:$("month").value});
-currentItems=r.items||[];
-$("items").innerHTML=currentItems.length?currentItems.map(i=>'<div class="row"><span>'+i.date+' '+i.label+'</span><span>¥'+Number(i.amount).toLocaleString()+'</span></div>').join(""):'<p class="hint">この月の案件はありません。</p>';
-$("total").textContent="¥"+currentItems.reduce((s,i)=>s+Number(i.amount),0).toLocaleString();}
-$("month").addEventListener("change",load);
+mergeProfile(r);currentItems=r.items||[];
+$("items").innerHTML=currentItems.length?currentItems.map(i=>'<div class="row"><span>'+esc(i.date)+' '+esc(i.label)+'</span><span>¥'+Number(i.amount).toLocaleString()+'</span></div>').join(""):'<p class="hint">この月の案件はありません。</p>';
+const total=currentItems.reduce((s,i)=>s+Number(i.amount||0),0);
+const tax=Number(r.tax??r.consumptionTax??Math.round(total-total/1.1));
+$("subtotal").textContent="¥"+total.toLocaleString();
+$("tax").textContent="¥"+tax.toLocaleString();
+$("total").textContent="¥"+total.toLocaleString();$("confirmCheck").checked=false;updateSubmitState();}
+$("month").addEventListener("change",()=>{$("confirmCheck").checked=false;renderProfile();updateSubmitState();load();});
+$("confirmCheck").addEventListener("change",updateSubmitState);
 $("submitBtn").addEventListener("click",async()=>{const btn=$("submitBtn");if(btn.disabled)return;
 if(!currentItems.length)return show($("msg"),false,"請求できる案件がありません。");
+if(!renderProfile())return show($("msg"),false,"発行者情報が不足しています。登録情報を確認してください。");
+if(!$("confirmCheck").checked)return show($("msg"),false,"内容を確認して、チェックを入れてください。");
 btn.disabled=true;btn.textContent="送信中…";
 try{const r=await post({action:"invoiceSubmit",idToken,month:$("month").value});
 show($("msg"),r.ok,r.ok?"請求書を送信しました。ありがとうございました。":(r.message||"送信できませんでした。"));
-if(r.ok){btn.textContent="送信済み";load();}else{btn.disabled=false;btn.textContent="この内容で請求書を送る";}
-}catch(e){show($("msg"),false,"送信できませんでした。");btn.disabled=false;btn.textContent="この内容で請求書を送る";}});
+if(r.ok){btn.textContent="送信済み";load();}else{btn.textContent="この内容で請求書を送る";updateSubmitState();}
+}catch(e){show($("msg"),false,"送信できませんでした。");btn.textContent="この内容で請求書を送る";updateSubmitState();}});
 (async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}idToken=liff.getIDToken();
-const me=await post({action:"me",idToken});
-if(me.guideNo){$("guideNo").textContent=me.guideNo;try{localStorage.setItem("tbdGuideNo",me.guideNo)}catch(e){}load();}else{document.querySelectorAll(".card")[1].classList.add("hidden");$("registerForm").classList.remove("hidden");}
+const me=await post({action:"me",idToken});mergeProfile(me);
+if(me.guideNo){guideNo=me.guideNo;$("guideNo").textContent=me.guideNo;renderProfile();try{localStorage.setItem("tbdGuideNo",me.guideNo)}catch(e){}load();}else{document.querySelectorAll("main > .card:not(.guide)").forEach(el=>el.classList.add("hidden"));$("profileNotice").classList.add("hidden");$("registerForm").classList.remove("hidden");}
 }catch(e){show($("msg"),false,"認証できませんでした。LINEから開き直してください。");}})();
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const r=await post({action:"register",idToken,fullName:$("fullName").value.trim()});show($("regMsg"),r.ok,r.ok?"送信しました。事務局がガイド番号を割り当てます。":(r.message||"送信できませんでした。"));});
 </script></body></html>
