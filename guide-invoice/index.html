@@ -90,14 +90,15 @@ function profileValues(){return{
  invoiceNo:pick(profile,["invoiceNo","invoiceNumber","請求書番号"]),
  paymentDue:pick(profile,["paymentDue","dueDate","支払期限"])};}
 function fmtDate(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";}
+function fmtPaymentDue(v){const s=String(v).trim();const m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);const base=m?m[1]+"年"+Number(m[2])+"月"+Number(m[3])+"日":s;return base.endsWith("頃")?base:base+"頃";}
 function renderProfile(){const v=profileValues();const month=$("month").value||"";
  const set=(id,val)=>{const el=$(id);el.textContent=val||"登録情報を確認してください";el.classList.toggle("missing",!val);};
  set("issuerName",v.name);set("issuerAddress",v.address);set("issuerContact",v.contact);set("bankAccount",v.bank);
  if(v.companyAddress){$("companyAddress").textContent=v.companyAddress;$("companyAddress").classList.remove("hint");}
  $("invoiceNo").textContent=v.invoiceNo||("INV-"+month.replace("-","")+"-"+(guideNo||"—"));
  $("issueDate").textContent=fmtDate(new Date());
- if(v.paymentDue){$("paymentDue").textContent=v.paymentDue;}
- else if(month){const [y,m]=month.split("-").map(Number);$("paymentDue").textContent=fmtDate(new Date(y,m,15));}
+ if(v.paymentDue){$("paymentDue").textContent=fmtPaymentDue(v.paymentDue);}
+ else if(month){const [y,m]=month.split("-").map(Number);$("paymentDue").textContent=fmtDate(new Date(y,m,15))+"頃";}
  const missing=!v.name||!v.address||!v.contact||!v.bank;
  $("profileNotice").classList.toggle("hidden",!missing);
  return !missing;}
