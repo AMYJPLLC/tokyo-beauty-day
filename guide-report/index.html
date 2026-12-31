@@ -17,7 +17,7 @@ textarea{min-height:96px;resize:vertical}.hint{font-size:12px;color:var(--sub);l
 .hidden{display:none}img.thumb{width:72px;height:72px;object-fit:cover;border-radius:8px;margin:6px 6px 0 0}
 </style></head><body><main>
 <h1>業務報告</h1>
-<div class="card guide"><span>ガイド番号</span><b id="guideNo"></b></div>
+<div class="card guide"><span>ガイド番号</span><b id="guideNo"></b><script>try{document.getElementById("guideNo").textContent=localStorage.getItem("tbdGuideNo")||""}catch(e){}</script></div>
 <form id="form" class="card">
 <label for="customerId">お客様番号</label>
 <input id="customerId" placeholder="10001" inputmode="numeric" autocomplete="off">
@@ -58,7 +58,7 @@ $("receipt").addEventListener("change",e=>{selectedFiles=selectedFiles.concat([.
 function fileToData(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:r.result.split(",")[1]});r.onerror=rej;r.readAsDataURL(f);});}
 (async()=>{try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return;}idToken=liff.getIDToken();
 const me=await post({action:"me",idToken});
-if(me.guideNo){$("guideNo").textContent=me.guideNo;}else{$("form").classList.add("hidden");$("registerForm").classList.remove("hidden");}
+if(me.guideNo){$("guideNo").textContent=me.guideNo;try{localStorage.setItem("tbdGuideNo",me.guideNo)}catch(e){}}else{$("form").classList.add("hidden");$("registerForm").classList.remove("hidden");}
 }catch(e){show($("msg"),false,"認証できませんでした。LINEから開き直してください。");}})();
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const r=await post({action:"register",idToken,fullName:$("fullName").value.trim()});show($("regMsg"),r.ok,r.ok?"送信しました。事務局がガイド番号を割り当てます。":(r.message||"送信できませんでした。"));});
 $("form").addEventListener("submit",async e=>{e.preventDefault();const btn=e.target.querySelector(".submit");if(btn.disabled)return;btn.disabled=true;btn.textContent="送信中…";try{
