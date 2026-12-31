@@ -37,7 +37,7 @@
   <h1>紹介カード</h1>
 
   <div class="card guide">
-    <span>ガイド番号</span><b id="guideNo"></b>
+    <span>ガイド番号</span><b id="guideNo"></b><script>try{document.getElementById("guideNo").textContent=localStorage.getItem("tbdGuideNo")||""}catch(e){}</script>
   </div>
 
   <form id="form" class="card">
@@ -105,7 +105,7 @@ async function init(){
     idToken = liff.getIDToken() || "";
     const me = await post({action: "me"});
     if (me.ok && me.guideNo){
-      $("guideNo").textContent = me.guideNo;
+      $("guideNo").textContent = me.guideNo; try{localStorage.setItem("tbdGuideNo",me.guideNo)}catch(e){}
     } else if (me.ok && !me.guideNo){
       $("form").classList.add("hidden");
       $("registerForm").classList.remove("hidden");
