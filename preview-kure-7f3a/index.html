@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Tokyo Beauty Day</title>
+    <title>Tokyo Beauty Day｜お客様向け</title>
     <meta name="description" content="東京の美容のプロと選ぶ、日本の美容ショッピング。原宿DECOオーナースタイリスト呉 等至さんの美容室予約代行と、原宿・渋谷での買い物同行。" />
     <style>
       :root {
@@ -582,6 +582,7 @@
       .policy-list li { margin: 4px 0; }
       .fee-note .policy-list { margin-top: 8px; }
       details.faq .a p.policy-more, .fee-note p.policy-more { margin-top: 10px; }
+      details.faq .a p + .policy-list { margin-top: 8px; }
       .legal-row dd p.policy-more { margin: 8px 0 0; }
 
       /* ---------- Good to know ---------- */
@@ -779,9 +780,26 @@
         .chat-panel { right: 16px; }
       }
 
+    
+      .lang-switch { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; margin-left: auto; font-size: 13.5px; }
+      .lang-switch a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
+      .lang-switch a:hover { color: var(--accent); }
+      .lang-switch a[aria-current="true"] { color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); }
     </style>
-  
-</head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JC8EQW9QNF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JC8EQW9QNF');
+</script>
+    <link rel="alternate" hreflang="ja" href="https://darvish385.github.io/tokyo-beauty-day/" />
+    <link rel="alternate" hreflang="en" href="https://darvish385.github.io/tokyo-beauty-day/en/" />
+    <link rel="alternate" hreflang="zh" href="https://darvish385.github.io/tokyo-beauty-day/zh/" />
+    <link rel="alternate" hreflang="ko" href="https://darvish385.github.io/tokyo-beauty-day/ko/" />
+    <link rel="alternate" hreflang="x-default" href="https://darvish385.github.io/tokyo-beauty-day/" />
+  </head>
   <body>
 
 
@@ -793,6 +811,7 @@
           <a href="#booking">予約の流れ</a>
           <a href="#faq">よくあるご質問</a>
         </div>
+        <div class="lang-switch" aria-label="Language"><a href="./" hreflang="ja" aria-current="true">日本語</a><a href="en/" hreflang="en">English</a><a href="zh/" hreflang="zh">中文</a><a href="ko/" hreflang="ko">한국어</a></div>
       </div>
     </nav>
 
@@ -800,7 +819,7 @@
       <div class="wrap">
         <div class="hero-rule"><span class="line"></span><span>Harajuku · Shibuya</span></div>
         <h1>東京での美容体験</h1>
-        <p class="hero-lede">美容の聖地、原宿の美容室DECO代表トップスタイリストの呉　等至によるヘアスタイリング予約と東京でのパーソナル・ショッピング体験。美容のプロが、あなたにぴったりの美容アイテム選びをサポートします。</p>
+        <p class="hero-lede">東京の美容の聖地・原宿での美容室予約と、美容アイテムのパーソナルショッピング体験。旅行者の方も美容のプロの方も、専任スタッフがあなたにぴったりの日本の美容選びをサポートします。</p>
         <div class="our-services">
           <h2><em>Our Services</em></h2>
           <ul class="os-list">
@@ -831,7 +850,7 @@
               <h3>美容室予約代行</h3>
               <div class="mi-duration">サロン滞在 約1〜3時間</div>
             </div>
-          </div>
+            </div>
           <div class="mi-body">
             <p>Instagramフォロワー約250万人以上の予約困難店、DECOのオーナースタイリスト<strong>呉さん</strong>への指名予約を手配します。お電話等の面倒な予約手続きは不要で、ご希望のスタイルイメージは事前にサロンへ共有します。</p>
             <p>美容室へはご自身でご来店ください。サロンは明治神宮前〈原宿〉駅から徒歩約5分、JR原宿駅から徒歩約9分です（<a href="https://www.google.com/maps/search/?api=1&amp;query=Rohe+by+DECO+%E5%8E%9F%E5%AE%BF" target="_blank" rel="noopener">地図はこちら</a>）。当サービスの料金は、指名予約の手配料です。当日サロンでは下記のメニュー料金のみを、<strong>サロンで直接お支払い</strong>ください。</p>
@@ -897,7 +916,7 @@
               <h3>買い物同行</h3>
               <div class="mi-duration">60〜90分・原宿・渋谷</div>
             </div>
-          </div>
+            </div>
           <div class="mi-body">
             <div class="guide-intro">
               <h4>買い物同行は、美容のプロの選定をもとに同行者がご一緒します。<strong>待ち合わせ場所・時間と同行者は予約時にお知らせいたします。</strong><strong>店舗前で待ち合わせます。</strong>ただ店に付き添うだけではありません。ご帰宅後も、商品の再購入に関するサポートを承っております。</h4>
@@ -932,7 +951,7 @@
               <div class="mi-title">
                 <h3>美容室＋買い物同行</h3>
               </div>
-            </div>
+              </div>
             <div class="mi-body">
               <p><strong>美容室予約代行</strong>と<strong>買い物同行</strong>を組み合わせたセットです。当日サロンではメニュー料金のみ、店舗では商品購入代金をお支払いください。</p>
               <p>買い物同行は、美容のプロの選定をもとに同行者がご一緒します。</p>
@@ -955,7 +974,7 @@
                 <h3>プロ版買い物同行</h3>
                 <div class="mi-duration">60〜90分・原宿エリア</div>
               </div>
-            </div>
+              </div>
             <div class="mi-body">
               <p><strong>一般の方は入店できない、美容のプロ向け卸売店</strong>へご案内します。同行の進め方は通常の買い物同行と同じです。</p>
               <ul>
@@ -974,7 +993,7 @@
                 <div class="mi-title">
                   <h3><span class="combo-title-part">プロ版</span> <span class="combo-title-part">美容室予約代行＋</span><span class="combo-title-part">買い物同行</span></h3>
                 </div>
-              </div>
+                </div>
               <div class="mi-body">
                 <p><strong>美容室予約代行</strong>と<strong>買い物同行プロ版</strong>を組み合わせたセットです。当日サロンではメニュー料金のみ、店舗では商品購入代金をお支払いください。</p>
                 <p>買い物同行は、美容のプロの選定をもとに同行者がご一緒します。</p>
@@ -984,7 +1003,7 @@
           </div>
         </div>
 
-        <p class="hero-note">当日サロンではメニュー料金のみ、店舗では商品購入代金をお支払いください。</p>
+        <p class="hero-note">料金はすべて<strong>税込</strong>です。当日サロンではメニュー料金のみ、店舗では商品購入代金をお支払いください。料金は米ドル表記で、円換算を併記しています（＝約）。</p>
       </section>
 
       <!-- ================= HOW BOOKING WORKS ================= -->
@@ -1020,8 +1039,8 @@
           <li id="taxfree"><strong>免税について：</strong>免税は、同じ店で同じ日に税抜5,000円以上の購入が対象です。税込で購入し、出国時に税関で持ち出しを確認した後に消費税相当額が返金されます。化粧品や食品など消耗品を日本国内で使用・消費すると、そのレシート分は返金を受けられません。試したいものは免税とは別会計にしてください。パスポートをお持ちください。<a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener noreferrer">詳しくは税関の公式案内をご覧ください</a></li>
           <li><strong>持ち物：</strong>パスポート、ご希望のヘアスタイルのイメージ画像（予約リクエストに添付できます）、探している商品のメモ。大きな荷物はホテルに置いてお越しください。大量に購入される方は、空のカバンやスーツケースをお持ちください。</li>
           <li><strong>時間厳守のお願い：</strong>遅刻された場合、買い物同行は60〜90分の枠内で短縮となり、サロンの予約も延長できない場合があります。</li>
-          <li id="referral"><strong>紹介・口コミ（アンケート）特典：</strong>アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介特典として、紹介した方は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された方は<strong>初回予約の割引</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。特典適用のため、予約リクエストに紹介者のお名前またはお客様番号をご記入ください。</li>
-          <li id="reorder"><strong>帰国後のリピート購入：</strong>帰国後も、お買い上げ商品のリピート購入をご案内します。商品代金に加え、<strong>手数料</strong>と<strong>国際送料</strong>がかかります。総額は注文前にご案内します。</li>
+          <li id="referral"><strong>紹介・口コミ（アンケート）特典：</strong>アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介特典として、紹介した方は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された方は<strong>初回予約</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。特典適用のため、予約リクエストに紹介者のお名前またはお客様番号をご記入ください。</li>
+          <li id="reorder"><strong>帰国後のリピート購入：</strong>帰国後も、お買い上げ商品のリピート購入をご案内します。商品代金に加え、<strong>買い付け手数料25％</strong>、<strong>買い物代行手数料 同一アイテム&yen;500（税込、同じ商品は本数にかかわらず1回分、色違い・サイズ違いは別アイテム）</strong>、<strong>国際送料</strong>がかかります。総額は注文前にご案内します。ご注文後のキャンセル・お客様都合の返品交換はお受けできません（詳細は<a href="#legal">特商法表記</a>をご覧ください）。</li>
         </ul>
       </section>
 
@@ -1061,7 +1080,7 @@
           </details>
           <details class="faq">
             <summary>帰国後に商品を再購入できますか？</summary>
-            <div class="a"><p>はい。商品代金に加え、手数料、国際送料がかかり、総額は注文前にご案内します。</p></div>
+            <div class="a"><p>はい。商品代金に加え、買い付け手数料25％、買い物代行手数料 同一アイテム&yen;500（税込）、国際送料がかかり、総額は注文前にご案内します。手数料の数え方は<a href="#reorder">帰国後のリピート購入</a>をご覧ください。</p></div>
           </details>
         </div>
 
@@ -1102,8 +1121,19 @@
             <div class="a"><p>当サービスの料金はすべて税込です。含まれないものは、サロンのメニュー料金（当日サロンでお支払い）、商品購入代金、Route Bで原宿から渋谷へ移動する場合の交通費です。</p></div>
           </details>
           <details class="faq">
+            <summary>友達と一緒に参加できますか？料金はどうなりますか？</summary>
+            <div class="a">
+              <p>はい、お友達と一緒にご参加いただけます。料金はすべて税込で、円換算は＝約です。</p>
+              <ul class="policy-list">
+                
+                
+                
+              </ul>
+            </div>
+          </details>
+          <details class="faq">
             <summary>紹介特典・口コミ（アンケート）特典はどのような内容ですか？</summary>
-            <div class="a"><p>アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介した人は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された人は<strong>初回予約の割引</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。予約リクエストに紹介者のお名前またはお客様番号をご記入ください。詳しくは<a href="#referral">紹介・口コミ（アンケート）特典</a>をご覧ください。</p></div>
+            <div class="a"><p>アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介した人は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された人は<strong>初回予約</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。予約リクエストに紹介者のお名前またはお客様番号をご記入ください。詳しくは<a href="#referral">紹介・口コミ（アンケート）特典</a>をご覧ください。</p></div>
           </details>
         </div>
 
@@ -1139,7 +1169,8 @@
           <div class="legal-row"><dt>電話番号</dt><dd>請求があれば遅滞なく開示します</dd></div>
           <div class="legal-row"><dt>メール</dt><dd><a href="mailto:amiya385@gmail.com">amiya385@gmail.com</a></dd></div>
           <div class="legal-row"><dt>連絡先</dt><dd>メール、または当サイト内のFAQチャット</dd></div>
-          <div class="legal-row"><dt>追加料金</dt><dd>サロンのメニュー料金・商品購入代金・Route Bの交通費は各自お支払いください。リピート購入は手数料＋国際送料別。総額は注文前にご案内します。</dd></div>
+          
+          <div class="legal-row"><dt>追加料金</dt><dd>サロンのメニュー料金・商品購入代金・Route Bの交通費は各自お支払いください。リピート購入は買い付け手数料25％＋買い物代行手数料 同一アイテム&yen;500（税込、同じ商品は本数にかかわらず1回分、色違い・サイズ違いは別アイテム）＋国際送料別。総額は注文前にご案内します。</dd></div>
           <div class="legal-row"><dt>支払方法</dt><dd>クレジットカード（Stripe）。仮押さえ後に合計金額とお支払いリンクをご連絡し、ご連絡から48時間以内に総額をお支払いください。お支払いをもって予約確定となります</dd></div>
           <div class="legal-row"><dt>提供時期</dt><dd>予約確定日に東京で提供</dd></div>
           <div class="legal-row"><dt>キャンセル・日程変更</dt><dd>
@@ -1153,6 +1184,7 @@
             <p class="policy-more">※7日前を過ぎた日程変更は、キャンセル料に準じた手数料がかかります（空き状況によります）。ご希望枠が確保できない場合はお支払いをいただきません（お支払い済みの場合は全額返金いたします）。無料期限の日付は予約確定メールでお知らせします。ご利用日の24時間前まで、空き状況により時間の変更を承ります。当日の時間変更はお受けできません。</p>
             <p class="policy-more">当社都合で実施できない場合は全額返金します。</p>
           </dd></div>
+          <div class="legal-row"><dt>返品・交換（再購入サポート）</dt><dd>再購入サポートは、お客様に代わって商品を買い付けるサービスのため、ご注文後のキャンセル、お客様都合による返品・交換はお受けできません。商品の誤送・不足があった場合は、到着後14日以内に商品と外箱の写真を添えてご連絡ください。確認の上、再送または該当商品分の返金で対応いたします。配送中の破損・紛失については、配送業者の補償範囲内での対応となります。初期不良については、メーカー保証は日本国内のみとなります。税関での差し押さえや、お客様の国の輸入規制によりお届けできない場合、商品代金・手数料・送料の返金はできません。</dd></div>
         </dl>
       </div>
     </section>
@@ -1233,7 +1265,7 @@
         }
 
         // ---------- FAQ auto-reply chat (client-side only) ----------
-        var BOOKING_URL = '#booking';
+        var BOOKING_URL = 'mailto:amiya385@gmail.com?subject=Tokyo%20Beauty%20Day%20%E4%BA%88%E7%B4%84%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88&body=Tokyo%20Beauty%20Day%20%E6%8B%85%E5%BD%93%E8%80%85%E3%81%95%E3%81%BE%0A%0A%E4%BA%88%E7%B4%84%E3%82%92%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%EF%BC%88%E7%BE%8E%E5%AE%B9%E5%AE%A4%E4%BA%88%E7%B4%84%E4%BB%A3%E8%A1%8C%EF%BC%8F%E8%B2%B7%E3%81%84%E7%89%A9%E5%90%8C%E8%A1%8C%EF%BC%8F%E7%B5%84%E3%81%BF%E5%90%88%E3%82%8F%E3%81%9B%EF%BC%8F%E3%83%97%E3%83%AD%E7%89%88%EF%BC%89%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%88%E7%AC%AC1%E5%B8%8C%E6%9C%9B%EF%BC%89%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%88%E7%AC%AC2%E5%B8%8C%E6%9C%9B%EF%BC%89%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%88%E7%AC%AC3%E5%B8%8C%E6%9C%9B%EF%BC%89%EF%BC%9A%0A%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%94%E5%B8%8C%E6%9C%9B%E3%83%BB%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%0A';
         var bookBtn = '<br><a class="chat-link-btn" href="' + BOOKING_URL + '">メールで予約リクエスト</a>';
 
         var ANSWERS = {
@@ -1252,8 +1284,8 @@
           combined: '美容室予約代行と買い物同行の<strong>組み合わせ</strong>でご予約いただけます。プロ版との組み合わせもあります。料金はページの<a href="#menu">メニュー</a>に記載しています。当日サロンではメニュー料金のみ、店舗では商品購入代金をお支払いください。',
           single: 'はい、<strong>どちらも単品でご予約いただけます</strong>。組み合わせでのご予約も可能です。料金はページの<a href="#menu">メニュー</a>に記載しています。',
           late: '時間どおりにお越しください。遅刻された場合、<strong>買い物同行は60〜90分の枠内で短縮</strong>となり、サロンの予約も延長できない場合があります。',
-          referral: 'アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介した人は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された人は<strong>初回予約の割引</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。予約リクエストに紹介者のお名前またはお客様番号をご記入ください。',
-          reorder: '帰国後もリピート購入をご案内します。商品代金＋<strong>手数料</strong>＋<strong>国際送料</strong>で、総額は注文前にご案内します。',
+          referral: 'アンケートにご協力いただいた方へ、<strong>再購入時の送料無料1回分（500gまで、発行から1年以内）</strong>をご用意しています。紹介した人は<strong>再購入の送料無料1回分（500gまで、紹介成立から1年以内）</strong>、紹介された人は<strong>初回予約</strong>となります。両方に該当する場合は送料無料が2回分となり、1注文につき1回分までご利用いただけます。予約リクエストに紹介者のお名前またはお客様番号をご記入ください。',
+          reorder: '帰国後もリピート購入をご案内します。商品代金＋<strong>買い付け手数料25％</strong>＋<strong>買い物代行手数料 同一アイテム¥500</strong>（税込）＋<strong>国際送料</strong>で、総額は注文前にご案内します。',
           fallback: 'その質問にはお答えできませんでした。メールでお問い合わせいただければ、ご返信します：<a href="' + BOOKING_URL + '">amiya385@gmail.com</a>' + bookBtn
         };
 
