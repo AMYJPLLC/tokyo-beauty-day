@@ -52,6 +52,7 @@ let idToken="";
 const $=id=>document.getElementById(id);
 function show(el,ok,text){el.className="msg "+(ok?"ok":"err");el.textContent=text;}
 async function post(body){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json();}
+$("customerId").addEventListener("input",()=>{$("msg").className="msg";$("msg").textContent="";});
 $("date").value=new Date().toISOString().slice(0,10);
 let selectedFiles=[];
 $("receipt").addEventListener("change",e=>{selectedFiles=selectedFiles.concat([...e.target.files]).slice(0,5);e.target.value="";const box=$("thumbs");box.innerHTML="";selectedFiles.forEach(f=>{const img=document.createElement("img");img.className="thumb";img.src=URL.createObjectURL(f);box.appendChild(img);});});
@@ -63,9 +64,9 @@ if(me.guideNo){$("guideNo").textContent=me.guideNo;try{localStorage.setItem("tbd
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const r=await post({action:"register",idToken,fullName:$("fullName").value.trim()});show($("regMsg"),r.ok,r.ok?"送信しました。事務局がガイド番号を割り当てます。":(r.message||"送信できませんでした。"));});
 $("form").addEventListener("submit",async e=>{e.preventDefault();const btn=e.target.querySelector(".submit");if(btn.disabled)return;btn.disabled=true;btn.textContent="送信中…";try{
 const customerId=$("customerId").value.trim();
-if(customerId&&!/^\d{5,}$/.test(customerId))show($("msg"),false,"お客様番号を数字で入力してください。");btn.disabled=false;btn.textContent="事務局へ報告する";return;
+if(customerId&&!/^\d{5,}$/.test(customerId)){show($("msg"),false,"お客様番号を数字で入力してください。");btn.disabled=false;btn.textContent="事務局へ報告する";return;}
 const files=selectedFiles.slice(0,5);
-for(const f of files)if(f.size>8*1024*1024)show($("msg"),false,"写真は1枚8MBまでです。");btn.disabled=false;btn.textContent="事務局へ報告する";return;
+for(const f of files){if(f.size>8*1024*1024){show($("msg"),false,"写真は1枚8MBまでです。");btn.disabled=false;btn.textContent="事務局へ報告する";return;}}
 const images=await Promise.all(files.map(fileToData));
 const r=await post({action:"report",idToken,customerId,date:$("date").value,startTime:$("startTime").value,endTime:$("endTime").value,report:$("report").value.trim(),trouble:$("trouble").value.trim(),images});
 show($("msg"),r.ok,r.ok?"報告を送信しました。ありがとうございました。":(r.message||"送信できませんでした。"));if(!r.ok){btn.disabled=false;btn.textContent="事務局へ報告する";}}catch(err){show($("msg"),false,"送信できませんでした。");btn.disabled=false;btn.textContent="事務局へ報告する";}});
