@@ -50,9 +50,10 @@ h2{font-size:15px;margin:0 0 8px}.info{display:grid;grid-template-columns:104px 
 <div id="items" style="margin-top:10px"></div>
 <div class="row"><span>小計（税込）</span><span id="subtotal">¥0</span></div>
 <div class="row"><span>うち消費税（10%）</span><span id="tax">¥0</span></div>
-<div class="row total"><span>合計</span><span id="total">¥0</span></div>
-<p class="hint">インボイス未登録の場合は、事務手数料3%を控除した金額が振り込まれます。</p>
-<label class="confirm" for="confirmCheck"><input id="confirmCheck" type="checkbox"><span>発行者・宛先・明細・合計・振込先を確認しました。内容に間違いはありません。</span></label>
+<div class="row hidden" id="deductionRow"><span>事務手数料控除（インボイス未登録 3%）</span><span id="deduction">−¥0</span></div>
+<div class="row total"><span>合計（振込金額）</span><span id="total">¥0</span></div>
+<p class="hint hidden" id="deductionHint">インボイス未登録のため、事務手数料3%を控除した金額を合計（振込金額）としています。</p>
+<label class="confirm" for="confirmCheck"><input id="confirmCheck" type="checkbox"><span>発行者・宛先・明細・合計（振込金額）・振込先を確認しました。内容に間違いはありません。</span></label>
 <button class="submit" id="submitBtn" type="button" disabled>この内容で請求書を送る</button>
 <div class="msg" id="msg"></div>
 </div>
@@ -111,12 +112,20 @@ function updateSubmitState(){const ok=$("confirmCheck").checked&&currentItems.le
 const now=new Date();now.setMonth(now.getMonth()-1);
 $("month").value=now.toISOString().slice(0,7);
 async function load(){const r=await post({action:"invoiceList",idToken,month:$("month").value});
-mergeProfile(r);currentItems=r.items||[];
-$("items").innerHTML=currentItems.length?currentItems.map(i=>'<div class="row"><span>'+esc(i.date)+' '+esc(i.label)+'</span><span>¥'+Number(i.amount).toLocaleString()+'</span></div>').join(""):'<p class="hint">この月の案件はありません。</p>';
-const total=currentItems.reduce((s,i)=>s+Number(i.amount||0),0);
+mergeProfile(r);const allItems=r.items||[];
+const isDeduction=i=>Number(i.amount)<0&&String(i.label||"").includes("事務手数料");
+currentItems=allItems.filter(i=>!isDeduction(i));
+const deductionItem=allItems.find(isDeduction);
+const subtotal=Number(r.subtotal??currentItems.reduce((s,i)=>s+Number(i.amount||0),0));
+const deduction=Math.abs(Number(r.deduction??(deductionItem?deductionItem.amount:0)));
+const total=Number(r.total??(subtotal-deduction));
 const tax=Number(r.tax??r.consumptionTax??Math.round(total-total/1.1));
-$("subtotal").textContent="¥"+total.toLocaleString();
+$("items").innerHTML=currentItems.length?currentItems.map(i=>'<div class="row"><span>'+esc(i.date)+' '+esc(i.label)+'</span><span>¥'+Number(i.amount).toLocaleString()+'</span></div>').join(""):'<p class="hint">この月の案件はありません。</p>';
+$("subtotal").textContent="¥"+subtotal.toLocaleString();
 $("tax").textContent="¥"+tax.toLocaleString();
+$("deduction").textContent="−¥"+deduction.toLocaleString();
+$("deductionRow").classList.toggle("hidden",!(deduction>0));
+$("deductionHint").classList.toggle("hidden",!(deduction>0));
 $("total").textContent="¥"+total.toLocaleString();$("confirmCheck").checked=false;updateSubmitState();}
 $("month").addEventListener("change",()=>{$("confirmCheck").checked=false;renderProfile();updateSubmitState();load();});
 $("confirmCheck").addEventListener("change",updateSubmitState);
