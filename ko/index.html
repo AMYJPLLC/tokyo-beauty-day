@@ -573,6 +573,10 @@
       .award-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
       .stylist-specialties { margin: 12px 0 0; }
       .combo-price { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 6vw, 44px); color: var(--accent); line-height: 1; }
+
+      .mi-price .regular-price { position: relative; display: inline-block; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--muted); margin-bottom: 2px; }
+      .mi-price .regular-price::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: 1px; background: currentColor; transform: rotate(-12deg); transform-origin: center; }
+      .mi-price .opening-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--accent); margin-top: 2px; }
       .combo-head { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-start; }
       .combo-head .mi-title { flex: 1 1 300px; }
       /* ---------- FAQ chat ---------- */
@@ -874,7 +878,7 @@
               <div class="mi-duration">90&ndash;120분 &middot; 하라주쿠 / 시부야</div>
             </div>
             <div class="mi-price">
-              <span class="usd">$190</span><span class="jpy">약 ₩252,700 · 세금 포함</span>
+              <span class="regular-price">$180</span><span class="opening-label">오픈 기념</span><span class="usd">$150</span><span class="jpy">약 ₩199,500 · 세금 포함 (정상가 약 ₩239,400)</span>
             </div>
           </div>
           <div class="mi-body">
@@ -910,7 +914,7 @@
               <div class="mi-title">
                 <h3 style="font-family:var(--serif);font-weight:600;font-size:clamp(27px,5.4vw,36px);line-height:1.15;margin:2px 0 4px;">미용실 + 쇼핑, 함께</h3>
               </div>
-              <div class="mi-price"><span class="combo-price">$270</span><span class="jpy">약 ₩359,100 · 세금 포함</span></div>
+              <div class="mi-price"><span class="regular-price">$260</span><span class="opening-label">오픈 기념</span><span class="combo-price">$230</span><span class="jpy">약 ₩305,900 · 세금 포함 (정상가 약 ₩345,800)</span></div>
             </div>
             <div class="mi-body">
               <p>다음 두 서비스를 묶은 세트입니다 — <strong>미용실 예약 서비스</strong> 와 <strong>쇼핑 동행</strong>을 함께 이용하실 수 있습니다. 미용실에서는 메뉴 요금만 결제하시면 되고, 구매하신 제품은 매장에서 직접 결제해 주세요.</p>
@@ -1085,7 +1089,7 @@
             <summary>친구를 데려가도 되나요?</summary>
             <div class="a"><p>네, 물론입니다. 예약 신청 시 인원수를 알려 주세요. 아래 가격은 세금 포함입니다($1 = 약 ₩1,330).</p>
             <ul class="policy-list" style="margin-top:10px;">
-              <li><strong>쇼핑 동행:</strong> 두 번째 분부터 1인 추가당 $50 — 1인 $190(약 ₩252,700), 2인 $240(약 ₩319,200), 3인 $290(약 ₩385,700).</li>
+              <li><strong>쇼핑 동행:</strong> 두 번째 분부터 1인 추가당 $50 — 1인 오픈 기념 $150(정상가 $180, 약 ₩199,500), 2인 $200(약 ₩266,000), 3인 $250(약 ₩332,500).</li>
               <li><strong>프로 쇼핑 동행:</strong> 두 번째 분부터 1인 추가당 $70 — 1인 $240(약 ₩319,200), 2인 $310(약 ₩412,300), 3인 $380(약 ₩505,400).</li>
               <li><strong>미용실 예약 서비스:</strong> 시술받으시는 분 1인당 $80(약 ₩106,400).</li>
             </ul></div>
@@ -1132,7 +1136,7 @@
           <div class="legal-row"><dt>전화번호</dt><dd>요청 시 지체 없이 공개합니다.</dd></div>
           <div class="legal-row"><dt>이메일</dt><dd><a href="mailto:amiya385@gmail.com">amiya385@gmail.com</a></dd></div>
           <div class="legal-row"><dt>문의</dt><dd>이메일 또는 이 사이트의 FAQ 채팅.</dd></div>
-          <div class="legal-row"><dt>가격</dt><dd>미용실 예약 서비스 $80 / 쇼핑 동행 $190(프로 $240) / 세트 $270(프로 세트 $320), 세금 포함. $1 = 약 ₩1,330.</dd></div>
+          <div class="legal-row"><dt>가격</dt><dd>미용실 예약 서비스 $80 / 쇼핑 동행 오픈 기념 $150(정상가 $180, 프로 $240) / 세트 오픈 기념 $230(정상가 $260, 프로 세트 $320), 세금 포함. $1 = 약 ₩1,330.</dd></div>
           <div class="legal-row"><dt>추가 요금<dd>미용실 메뉴 요금, 구매 제품, 루트 B 교통비는 고객님이 별도로 부담하십니다. 재구매: 구매 대행 수수료 25% + 국제 배송비. 총액은 주문 전에 견적을 드립니다.</dd></div>
           <div class="legal-row"><dt>결제</dt><dd>Stripe를 통한 신용카드 결제. 시간대가 가예약되면 총액과 결제 링크를 보내 드리며, 총액은 저희 메시지 후 48시간 이내에 결제해 주세요. 결제가 완료되면 예약이 확정됩니다.</dd></div>
           <div class="legal-row"><dt>서비스 제공</dt><dd>도쿄에서 확정된 예약일에 제공합니다.</dd></div>
@@ -1228,12 +1232,12 @@
         }
 
         // ---------- FAQ auto-reply chat (client-side only) ----------
-        var BOOKING_URL = 'mailto:amiya385@gmail.com?subject=Tokyo%20Beauty%20Day%20Booking%20Request&body=Hello%20Tokyo%20Beauty%20Day%20team%2C%0A%0AI%20would%20like%20to%20request%20a%20booking.%0A%0AName%3A%0AService%20requested%20%28Salon%20Booking%20Service%20%2480%20/%20Shopping%20Accompaniment%20%24190%20/%20Pro%20Shopping%20Accompaniment%20%24240%20/%20Salon%20%2B%20Shopping%20%24270%20/%20Pro%20Combination%20%24320%29%3A%0APreferred%20dates%20%28up%20to%20three%29%3A%0ANumber%20of%20guests%3A%0ASalon%20menu%20requested%20%28if%20applicable%29%3A%0AWhat%20I%20am%20looking%20for%20/%20concerns%20/%20budget%20%28if%20shopping%29%3A%0AReferrer%27s%20name%20or%20customer%20number%20%28if%20any%29%3A%0AOther%20notes%3A%0A%0APlease%20attach%20reference%20images%20of%20your%20desired%20hairstyle%20and%20a%20photo%20of%20yourself%2C%20if%20possible.%0A%0AThank%20you.';
+        var BOOKING_URL = 'mailto:amiya385@gmail.com?subject=Tokyo%20Beauty%20Day%20Booking%20Request&body=Hello%20Tokyo%20Beauty%20Day%20team%2C%0A%0AI%20would%20like%20to%20request%20a%20booking.%0A%0AName%3A%0AService%20requested%20%28Salon%20Booking%20Service%20%2480%20/%20Shopping%20Accompaniment%20opening%20special%20%24150%20%28regular%20%24180%29%20/%20Pro%20Shopping%20Accompaniment%20%24240%20/%20Salon%20%2B%20Shopping%20opening%20special%20%24230%20%28regular%20%24260%29%20/%20Pro%20Combination%20%24320%29%3A%0APreferred%20dates%20%28up%20to%20three%29%3A%0ANumber%20of%20guests%3A%0ASalon%20menu%20requested%20%28if%20applicable%29%3A%0AWhat%20I%20am%20looking%20for%20/%20concerns%20/%20budget%20%28if%20shopping%29%3A%0AReferrer%27s%20name%20or%20customer%20number%20%28if%20any%29%3A%0AOther%20notes%3A%0A%0APlease%20attach%20reference%20images%20of%20your%20desired%20hairstyle%20and%20a%20photo%20of%20yourself%2C%20if%20possible.%0A%0AThank%20you.';
         var bookBtn = '<br><a class="chat-link-btn" href="' + BOOKING_URL + '">예약 신청</a>';
 
         var ANSWERS = {
           greeting: '안녕하세요! 미용실 예약, 쇼핑 동행, 가격, 루트, 예약 방법에 대해 물어보세요. 아래 주제를 눌러도 됩니다.',
-          prices: '<strong>01 미용실 예약 서비스 $80</strong>(약 ₩106,400, 세금 포함) · <strong>02 쇼핑 동행 $190</strong>(약 ₩252,700, 90–120분; <strong>프로 루트 $240</strong>) · <strong>세트 $270</strong>(프로 세트 $320). 미용실에서는 메뉴 요금만 결제하시면 됩니다. 구매하신 제품은 매장에서 직접 결제해 주세요.',
+          prices: '<strong>01 미용실 예약 서비스 $80</strong>(약 ₩106,400, 세금 포함) · <strong>02 쇼핑 동행 오픈 기념 $150</strong>(정상가 $180, 약 ₩199,500, 90–120분; <strong>프로 루트 $240</strong>) · <strong>세트 오픈 기념 $230</strong>(정상가 $260)(프로 세트 $320). 미용실에서는 메뉴 요금만 결제하시면 됩니다. 구매하신 제품은 매장에서 직접 결제해 주세요.',
           booking: '<strong>희망 날짜를 최대 세 가지까지</strong> 적어 예약 신청을 이메일로 보내 주세요. 예약 가능 여부를 확인하고 시간대를 <strong>가예약</strong>하며, 예약 신청 후 <strong>원칙적으로 24시간 이내</strong>에 가예약 상세와 결제 안내를 이메일로 보내 드립니다. 확인에 시간이 더 걸리면 알려드립니다. 이어서 <strong>총액과 결제 링크</strong>를 보내 드리니, 저희 메시지 후 <strong>48시간 이내</strong>에 총액을 결제해 주세요. 결제가 완료되면 예약이 확정됩니다. 이용일 <strong>1주일 전과 전날에 리마인더 이메일</strong>도 보내 드립니다. 신청하신 시간대를 확보하지 못하면 요금이 청구되지 않습니다(이미 결제하신 경우 전액 환불).' + bookBtn,
           routes: '<strong>루트 A (하라주쿠):</strong> @cosme TOKYO — 매장 앞에서 만나며, 미용실과 도보 거리입니다.<br><strong>루트 B (시부야):</strong> Don Quijote 플래그십과 뷰티 플로어 — Don Quijote 앞에서 만납니다(하라주쿠에서 택시 약 10분, 요금 본인 부담).<br><strong>루트 C — 프로:</strong> 미용사 면허 소지자를 위한, 뷰티 전문가 전용 도매 매장. 입장 시에는 <strong>뷰티 전문가로 활동 중임을 보여주는 Instagram 계정</strong>을 준비해 주세요. <strong>여권(원본)</strong>도 가져와 주세요.',
           bring: '<strong>여권</strong>(면세 쇼핑용), 원하시는 헤어스타일 참고 이미지, 쇼핑하실 것 메모를 가져와 주세요. 큰 짐은 호텔에 두고 오세요.',
