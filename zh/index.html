@@ -573,6 +573,10 @@
       .award-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
       .stylist-specialties { margin: 12px 0 0; }
       .combo-price { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 6vw, 44px); color: var(--accent); line-height: 1; }
+
+      .mi-price .regular-price { position: relative; display: inline-block; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--muted); margin-bottom: 2px; }
+      .mi-price .regular-price::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: 1px; background: currentColor; transform: rotate(-12deg); transform-origin: center; }
+      .mi-price .opening-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--accent); margin-top: 2px; }
       .combo-head { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-start; }
       .combo-head .mi-title { flex: 1 1 300px; }
       /* ---------- FAQ chat ---------- */
@@ -874,7 +878,7 @@
               <div class="mi-duration">90&ndash;120分鐘 &middot; 原宿／澀谷</div>
             </div>
             <div class="mi-price">
-              <span class="usd">$190</span><span class="jpy">約人民幣1,270元・含稅</span>
+              <span class="regular-price">$180</span><span class="opening-label">開幕紀念價</span><span class="usd">$150</span><span class="jpy">約人民幣1,010元・含稅（原價約人民幣1,210元）</span>
             </div>
           </div>
           <div class="mi-body">
@@ -910,7 +914,7 @@
               <div class="mi-title">
                 <h3 style="font-family:var(--serif);font-weight:600;font-size:clamp(27px,5.4vw,36px);line-height:1.15;margin:2px 0 4px;">沙龍 + 購物組合</h3>
               </div>
-              <div class="mi-price"><span class="combo-price">$270</span><span class="jpy">約人民幣1,810元・含稅</span></div>
+              <div class="mi-price"><span class="regular-price">$260</span><span class="opening-label">開幕紀念價</span><span class="combo-price">$230</span><span class="jpy">約人民幣1,540元・含稅（原價約人民幣1,740元）</span></div>
             </div>
             <div class="mi-body">
               <p>結合 <strong>美髮沙龍預約服務</strong> 與 <strong>美妝購物陪同</strong>的組合。在沙龍只需支付所選項目的費用；購物商品請直接在店內付款。</p>
@@ -1085,7 +1089,7 @@
             <summary>可以帶朋友一起嗎？</summary>
             <div class="a"><p>當然可以。請在預約申請時告訴我們人數。以下價格均含稅（$1 = 約人民幣6.7元）。</p>
             <ul class="policy-list" style="margin-top:10px;">
-              <li><strong>美妝購物陪同：</strong> 第二位起每位加收 $50——1人 $190（約人民幣1,270元）、2人 $240（約人民幣1,610元）、3人 $290（約人民幣1,940元）。</li>
+              <li><strong>美妝購物陪同：</strong> 第二位起每位加收 $50——1人開幕紀念價 $150（原價 $180，約人民幣1,010元）、2人 $200（約人民幣1,340元）、3人 $250（約人民幣1,680元）。</li>
               <li><strong>專業版美妝購物陪同：</strong> 第二位起每位加收 $70——1人 $240（約人民幣1,610元）、2人 $310（約人民幣2,080元）、3人 $380（約人民幣2,550元）。</li>
               <li><strong>美髮沙龍預約服務：</strong> 每位接受服務者 $80（約人民幣540元）。</li>
             </ul></div>
@@ -1132,7 +1136,7 @@
           <div class="legal-row"><dt>電話</dt><dd>應要求立即公開。</dd></div>
           <div class="legal-row"><dt>電子郵件</dt><dd><a href="mailto:amiya385@gmail.com">amiya385@gmail.com</a></dd></div>
           <div class="legal-row"><dt>聯絡方式</dt><dd>電子郵件或本網站的 FAQ 聊天。</dd></div>
-          <div class="legal-row"><dt>價格</dt><dd>美髮沙龍預約服務 $80／美妝購物陪同 $190（專業版 $240）／組合 $270（專業版組合 $320），含稅。$1 = 約人民幣6.7元。</dd></div>
+          <div class="legal-row"><dt>價格</dt><dd>美髮沙龍預約服務 $80／美妝購物陪同開幕紀念價 $150（原價 $180，專業版 $240）／組合開幕紀念價 $230（原價 $260，專業版組合 $320），含稅。$1 = 約人民幣6.7元。</dd></div>
           <div class="legal-row"><dt>額外費用<dd>沙龍項目費用、購物商品及路線 B 的交通費由顧客另行支付。再次購買：25%代購費+ 國際運費。訂購前會報總價。</dd></div>
           <div class="legal-row"><dt>付款方式</dt><dd>透過 Stripe 以信用卡付款。時段暫時保留後，我們會寄送總金額與付款連結；請在收到訊息後48小時內支付總金額。付款完成即預約確定。</dd></div>
           <div class="legal-row"><dt>服務提供</dt><dd>於預約確定日期在東京提供。</dd></div>
@@ -1228,12 +1232,12 @@
         }
 
         // ---------- FAQ auto-reply chat (client-side only) ----------
-        var BOOKING_URL = 'mailto:amiya385@gmail.com?subject=Tokyo%20Beauty%20Day%20Booking%20Request&body=Hello%20Tokyo%20Beauty%20Day%20team%2C%0A%0AI%20would%20like%20to%20request%20a%20booking.%0A%0AName%3A%0AService%20requested%20%28Salon%20Booking%20Service%20%2480%20/%20Shopping%20Accompaniment%20%24190%20/%20Pro%20Shopping%20Accompaniment%20%24240%20/%20Salon%20%2B%20Shopping%20%24270%20/%20Pro%20Combination%20%24320%29%3A%0APreferred%20dates%20%28up%20to%20three%29%3A%0ANumber%20of%20guests%3A%0ASalon%20menu%20requested%20%28if%20applicable%29%3A%0AWhat%20I%20am%20looking%20for%20/%20concerns%20/%20budget%20%28if%20shopping%29%3A%0AReferrer%27s%20name%20or%20customer%20number%20%28if%20any%29%3A%0AOther%20notes%3A%0A%0APlease%20attach%20reference%20images%20of%20your%20desired%20hairstyle%20and%20a%20photo%20of%20yourself%2C%20if%20possible.%0A%0AThank%20you.';
+        var BOOKING_URL = 'mailto:amiya385@gmail.com?subject=Tokyo%20Beauty%20Day%20Booking%20Request&body=Hello%20Tokyo%20Beauty%20Day%20team%2C%0A%0AI%20would%20like%20to%20request%20a%20booking.%0A%0AName%3A%0AService%20requested%20%28Salon%20Booking%20Service%20%2480%20/%20Shopping%20Accompaniment%20opening%20special%20%24150%20%28regular%20%24180%29%20/%20Pro%20Shopping%20Accompaniment%20%24240%20/%20Salon%20%2B%20Shopping%20opening%20special%20%24230%20%28regular%20%24260%29%20/%20Pro%20Combination%20%24320%29%3A%0APreferred%20dates%20%28up%20to%20three%29%3A%0ANumber%20of%20guests%3A%0ASalon%20menu%20requested%20%28if%20applicable%29%3A%0AWhat%20I%20am%20looking%20for%20/%20concerns%20/%20budget%20%28if%20shopping%29%3A%0AReferrer%27s%20name%20or%20customer%20number%20%28if%20any%29%3A%0AOther%20notes%3A%0A%0APlease%20attach%20reference%20images%20of%20your%20desired%20hairstyle%20and%20a%20photo%20of%20yourself%2C%20if%20possible.%0A%0AThank%20you.';
         var bookBtn = '<br><a class="chat-link-btn" href="' + BOOKING_URL + '">預約申請</a>';
 
         var ANSWERS = {
           greeting: '您好！歡迎詢問沙龍預約、美妝購物陪同、價格、路線或預約方式。您也可以點選下方主題。',
-          prices: '<strong>01 美髮沙龍預約服務 $80</strong>（約人民幣540元，含稅）・<strong>02 美妝購物陪同 $190</strong>（約人民幣1,270元，90–120分鐘；<strong>專業版路線 $240</strong>）・<strong>組合 $270</strong>（專業版組合 $320）。在沙龍只需支付所選項目的費用。購物商品請直接在店內付款。',
+          prices: '<strong>01 美髮沙龍預約服務 $80</strong>（約人民幣540元，含稅）・<strong>02 美妝購物陪同開幕紀念價 $150</strong>（原價 $180，約人民幣1,010元，90–120分鐘；<strong>專業版路線 $240</strong>）・<strong>組合開幕紀念價 $230</strong>（原價 $260）（專業版組合 $320）。在沙龍只需支付所選項目的費用。購物商品請直接在店內付款。',
           booking: '請以電子郵件送出預約申請，附上<strong>最多三個希望日期</strong>。我們會確認空檔並<strong>暫時保留</strong>您的時段，原則上在收到預約申請後<strong>24小時內</strong>，以電子郵件告知暫時保留的內容與付款方式；如確認需要更長時間，我們會通知您。接著我們會寄送<strong>總金額與付款連結</strong>；請在收到訊息後<strong>48小時內</strong>支付總金額，付款完成即預約確定。我們也會在服務日期<strong>一週前與前一天寄送提醒郵件</strong>。如無法確保您希望的時段，我們不會收費（如已付款將全額退款）。' + bookBtn,
           routes: '<strong>路線 A（原宿）：</strong>@cosme TOKYO——在店門口集合，從沙龍步行即可到達。<br><strong>路線 B（澀谷）：</strong>Don Quijote 旗艦店及美妝樓層——在 Don Quijote 門口集合（從原宿搭計程車約10分鐘，車資自付）。<br><strong>路線 C — 專業版：</strong>限持有美髮執照者，於美容專業人士批發商店。入場時請準備好<strong>能顯示您正從事美容專業工作的 Instagram 帳號</strong>。另外請攜帶<strong>護照（正本）</strong>。',
           bring: '請攜帶<strong>護照</strong>（免稅購物用）、您喜歡的髮型參考圖片，以及您想購買的物品清單。大型行李請留在飯店。',
